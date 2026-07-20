@@ -1,0 +1,468 @@
+/* ==========================================
+   RESET & BASIC STYLES
+   ========================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  color: #333333;
+  background-color: #fafbfc;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.3s ease;
+}
+a:hover {
+  opacity: 0.8;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 画像・ロゴ用のプレースホルダー */
+.image-placeholder {
+  background-color: #e0e6ed;
+  color: #7f8c8d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 8px;
+  border: 2px dashed #bdc3c7;
+}
+
+/* コンテナ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 共通ボタン（もっと見る） */
+.btn-more {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 32px;
+  border: 1px solid #c2d5db;
+  border-radius: 30px;
+  color: #558b99;
+  font-weight: bold;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.btn-more::after {
+  content: "→";
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+.btn-more:hover {
+  background: #eef7f9;
+  border-color: #a0c2cc;
+}
+.btn-more:hover::after {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   HEADER (MENU BAR)
+   ========================================== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+  padding: 0 40px;
+}
+
+.logo-area {
+  width: 160px;
+  height: 45px;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+}
+
+.nav-menu a {
+  font-weight: bold;
+  font-size: 15px;
+  color: #555555;
+  letter-spacing: 0.05em;
+  position: relative;
+  padding: 8px 0;
+}
+
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #ec8282;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.nav-menu a:hover::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+.hero {
+  padding-top: 160px; /* ヘッダーの高さ考慮 */
+  padding-bottom: 120px; /* ゆったりめの余白 */
+  background: radial-gradient(circle at 80% 20%, #f4fbfd 0%, #ffffff 100%);
+  overflow: hidden;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 500px;
+}
+
+.hero-catch {
+  font-size: 42px;
+  font-weight: bold;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  color: #2c3e50;
+}
+.hero-catch span.highlight {
+  color: #ec8282;
+}
+
+.hero-text {
+  font-size: 16px;
+  color: #666666;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  background-color: #ec8282;
+  color: #ffffff;
+  padding: 16px 40px;
+  border-radius: 40px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(236, 130, 130, 0.3);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.hero-btn::after {
+  content: "→";
+  margin-left: 12px;
+}
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(236, 130, 130, 0.4);
+  opacity: 1;
+}
+
+/* ヒーロー右側有機的な形のイメージ枠 */
+.hero-visual {
+  flex: 1.2;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.hero-image-wrapper {
+  width: 100%;
+  height: 450px;
+  border-radius: 60% 40% 70% 30% / 40% 50% 60% 50%;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================
+   COMMON SECTION DESIGN
+   ========================================== */
+.section-padding {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.section-with-sidebar {
+  display: flex;
+  gap: 60px;
+}
+
+.section-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-size: 28px;
+  color: #2a5a68;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title img,
+.section-title .icon-placeholder {
+  width: 32px;
+  height: 32px;
+}
+
+.section-desc {
+  font-size: 14px;
+  color: #666666;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.section-content {
+  flex-grow: 1;
+}
+
+/* Gridレイアウト（横並びカード） */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  border: 1px solid #f0f0f0;
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-img {
+  width: 100%;
+  height: 140px;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8px;
+}
+
+.card-text {
+  font-size: 12px;
+  color: #777777;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   各セクションの個別調整
+   ========================================== */
+
+/* SEA セクション (波のような変形画像カード) */
+#sea {
+  background-color: #f6fafb;
+}
+.sea-card-img {
+  border-radius: 40% 60% 50% 50% / 50% 40% 60% 50%;
+}
+
+/* SPOT セクション (丸型画像カード) */
+#spot {
+  background-color: #ffffff;
+}
+.spot-card-img {
+  border-radius: 50%;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 16px auto;
+}
+.spot-card {
+  text-align: center;
+}
+
+/* STAY セクション (四角ベースのイラストカード風) */
+#stay {
+  background-color: #fbf6f6;
+}
+.stay-card-img {
+  border-radius: 8px;
+}
+
+/* THINGS TO DO セクション (丸アイコンカード 5列) */
+#things-to-do {
+  background-color: #f7f9f6;
+}
+.todo-grid {
+  grid-template-columns: repeat(5, 1fr);
+}
+.todo-card {
+  text-align: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.todo-card-img {
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 16px auto;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+footer {
+  background-color: #e5f0f2;
+  padding: 80px 0 40px 0;
+  color: #555555;
+  font-size: 13px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.footer-info {
+  flex: 1.2;
+}
+
+.footer-logo {
+  width: 180px;
+  height: 50px;
+  margin-bottom: 16px;
+}
+
+.footer-catch {
+  font-size: 14px;
+  color: #666666;
+}
+
+.footer-links-group {
+  flex: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.footer-col-title {
+  font-weight: bold;
+  color: #2a5a68;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.footer-list {
+  list-style: none;
+}
+
+.footer-list li {
+  margin-bottom: 10px;
+}
+
+.footer-list a {
+  color: #666666;
+  transition: color 0.3s;
+}
+.footer-list a:hover {
+  color: #2a5a68;
+}
+
+.footer-bottom {
+  border-top: 1px solid #d0e1e4;
+  padding-top: 30px;
+  text-align: center;
+  font-size: 11px;
+  color: #888888;
+}
+
+/* ==========================================
+   BACK TO TOP BUTTON
+   ========================================== */
+.back-to-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 50px;
+  height: 50px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #2a5a68;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 99;
+}
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+.back-to-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .section-with-sidebar {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .section-sidebar {
+    width: 100%;
+  }
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .todo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
